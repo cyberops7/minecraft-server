@@ -3,7 +3,7 @@
 # GitHub Repository: https://github.com/TheRemote/Legendary-Java-Minecraft-Geyser-Floodgate
 
 # Use Ubuntu rolling version for builder
-FROM ubuntu:rolling AS builder
+FROM ubuntu:26.04 AS builder
 
 # Prep qemu files
 RUN apt-get update && \
@@ -11,7 +11,7 @@ RUN apt-get update && \
     rm -rf /var/cache/apt/*
 
 # Use Ubuntu rolling version
-FROM --platform=linux/amd64 ubuntu:rolling
+FROM --platform=linux/amd64 ubuntu:26.04
 
 # Create the minecraft user/group (uid/gid 999) before installing packages.  Packages that add system
 # groups (e.g. systemd's lpadmin on Ubuntu 26.10) take the highest free GID, which would otherwise be 999.

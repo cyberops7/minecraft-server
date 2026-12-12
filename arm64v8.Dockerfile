@@ -3,7 +3,7 @@
 # GitHub Repository: https://github.com/TheRemote/Legendary-Java-Minecraft-Geyser-Floodgate
 
 # Use Ubuntu rolling version for builder
-FROM ubuntu:rolling AS builder
+FROM ubuntu:26.04 AS builder
 
 # Prep qemu files
 RUN apt-get update && \
@@ -11,7 +11,7 @@ RUN apt-get update && \
     rm -rf /var/cache/apt/*
 
 # Use Ubuntu rolling version
-FROM --platform=linux/arm64/v8 ubuntu:rolling
+FROM --platform=linux/arm64/v8 ubuntu:26.04
 
 # Add QEMU
 COPY --from=builder /usr/bin/qemu-aarch64-static /usr/bin/
